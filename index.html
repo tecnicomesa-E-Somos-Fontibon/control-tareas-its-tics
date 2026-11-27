@@ -126,7 +126,7 @@
 
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    /* BOTONES */
+    /* BOTONES Y SPINNER */
     .btn {
       border: none;
       border-radius: 7px;
@@ -136,13 +136,14 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: all 0.18s ease;
       text-decoration: none;
     }
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
 
     .btn-lime { background: var(--c-lime); color: var(--c-dark); }
     .btn-turquoise { background: var(--c-turquoise); color: #fff; }
@@ -153,6 +154,27 @@
     .btn-outline { background: #fff; color: var(--c-teal-dark); border: 1px solid var(--c-border); }
     .btn-danger { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
     .btn-sm { padding: 5px 10px; font-size: 0.77rem; border-radius: 6px; }
+
+    .btn-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spinLoader 0.65s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-lime .btn-spinner,
+    .btn-gold .btn-spinner,
+    .btn-outline .btn-spinner,
+    .btn-danger .btn-spinner {
+      border-color: rgba(40, 28, 25, 0.22);
+      border-top-color: currentColor;
+    }
+
+    @keyframes spinLoader { to { transform: rotate(360deg); } }
 
     /* CONTENEDOR PRINCIPAL */
     .container {
@@ -248,6 +270,33 @@
     .card-header h3 { font-size: 1rem; display: flex; align-items: center; gap: 8px; }
     .card-body { padding: 18px; }
 
+    /* BLOQUES MENSUALES EN TABLAS */
+    .month-group-header td {
+      background: #e6efed !important;
+      color: var(--c-teal-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-top: 2px solid #c6d6d3;
+      border-bottom: 1px solid #c6d6d3;
+      cursor: pointer;
+      user-select: none;
+    }
+    .month-group-header td:hover { background: #dbe8e5 !important; }
+    .month-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .month-pill-count {
+      background: var(--c-teal-dark);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
     /* FORMULARIOS */
     .form-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
     .col-4 { grid-column: span 4; }
@@ -282,24 +331,10 @@
     }
     .role-choice-btn strong { font-size: 0.92rem; color: var(--c-dark); }
     .role-choice-btn small { font-size: 0.73rem; color: var(--c-muted); }
-    .role-choice-btn.selected-jefe {
-      background: var(--boss-gold-bg);
-      border-color: var(--boss-gold);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
-    }
-    .role-choice-btn.selected-dev {
-      background: var(--dev-blue-bg);
-      border-color: var(--dev-blue);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
-    }
+    .role-choice-btn.selected-jefe { background: var(--boss-gold-bg); border-color: var(--boss-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .role-choice-btn.selected-dev { background: var(--dev-blue-bg); border-color: var(--dev-blue); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18); }
 
-    .auth-notice-box {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      font-weight: 600;
-    }
+    .auth-notice-box { padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; line-height: 1.45; font-weight: 600; }
     .auth-notice-setup { background: #fff8e1; color: #92400e; border: 1px solid #fcd34d; }
     .auth-notice-ready { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
     .auth-notice-warn { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
@@ -397,9 +432,19 @@
     .tl-text { font-size: 0.88rem; color: var(--c-dark); white-space: pre-wrap; line-height: 1.45; }
 
     .evidence-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .evidence-thumb-card { border: 1px solid var(--c-border); border-radius: 8px; overflow: hidden; background: #fff; width: 130px; display: flex; flex-direction: column; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .evidence-thumb-card img { width: 100%; height: 85px; object-fit: cover; cursor: zoom-in; background: #eee; }
-    .evidence-file-box { height: 85px; display: flex; align-items: center; justify-content: center; background: #eef3f2; font-size: 2rem; }
+    .evidence-thumb-card { border: 1px solid var(--c-border); border-radius: 8px; overflow: hidden; background: #fff; width: 145px; display: flex; flex-direction: column; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .evidence-lazy-box {
+      height: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #eef3f2;
+      gap: 4px;
+      padding: 6px;
+      text-align: center;
+    }
+    .evidence-thumb-card img.loaded-img { width: 100%; height: 88px; object-fit: cover; cursor: zoom-in; background: #eee; }
     .evidence-thumb-meta { padding: 5px 7px; font-size: 0.7rem; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .evidence-thumb-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 
@@ -439,13 +484,14 @@
 
     <div class="header-actions">
       <button class="btn btn-lime" onclick="toggleNewTaskPanel()">➕ Nueva Tarea</button>
-      <button class="btn btn-turquoise" onclick="pullFromCloud(true)">🔄 Sincronizar</button>
+      <button class="btn btn-turquoise" id="btnSyncHeader" onclick="pullFromCloud(true, this)">🔄 Sincronizar</button>
       <button class="btn btn-outline-light" onclick="exportToCSV()">📊 CSV</button>
 
       <!-- EXCLUSIVO MODO DEV / MODO JEFE -->
       <button class="btn btn-outline-light priv-only priv-jefe-dev" onclick="openTechModal()">👥 Técnicos</button>
       <button class="btn btn-outline-light priv-only priv-jefe-dev" onclick="openCloudModal()">☁️ Nube</button>
-      <button class="btn btn-outline-light priv-only priv-jefe-dev" onclick="exportBackupJSON()">💾 Backup</button>
+      <button class="btn btn-outline-light priv-only priv-jefe-dev" onclick="openBackupPurgeModal()">💾 Backup / Meses</button>
+      <button class="btn btn-outline-light priv-only priv-jefe-dev" id="btnMigrateTop" onclick="runBase64Migration(this)" title="Sube evidencias antiguas en Base64 a carpetas mensuales en Drive">📦 Migrar a Drive</button>
       <label class="btn btn-outline-light priv-only priv-jefe-dev" style="margin:0;">
         📂 Importar JSON
         <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
@@ -459,7 +505,7 @@
 
   <div class="container">
 
-    <!-- BANNER DE ROL ELEVADO + CAMBIO DE CLAVE -->
+    <!-- BANNER DE ROL ELEVADO -->
     <div class="role-banner" id="roleBanner">
       <span id="roleBannerText"></span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -544,16 +590,21 @@
             </div>
 
             <div class="form-group col-3">
-              <label>Solicitado por / Origen</label>
-              <input type="text" id="tRequester" class="form-control" placeholder="Ej: Jefe / Operación / Mesa" value="Equipo TICS / ITS" />
+              <label>Solicitado por / Origen *</label>
+              <select id="tRequesterSelect" class="form-control" onchange="toggleOtherRequester('create')" required>
+                <option value="Equipo TICS / ITS">Equipo TICS / ITS</option>
+                <option value="Jefe TICS / ITS">Jefe TICS / ITS</option>
+                <option value="OTRO">Otro (especificar...)</option>
+              </select>
+              <input type="text" id="tRequesterOther" class="form-control" placeholder="Escribe quién solicita..." style="display:none; margin-top:4px;" />
             </div>
 
             <div class="form-group col-6">
-              <label>Evidencia Inicial (Opcional - Oculta en el listado principal)</label>
+              <label>Evidencia Inicial (Máx. 15 MB por archivo - Guardado por mes en Drive)</label>
               <div class="evidence-dropzone" onclick="document.getElementById('tEvidenceInput').click()">
                 <p>📎 Haz clic para subir archivo/imagen o pega captura con <b>Ctrl + V</b></p>
-                <small>Soporta imágenes (PNG, JPG) o documentos.</small>
-                <input type="file" id="tEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none" onchange="handleFilesSelected(event, 'create')" />
+                <small>Imágenes, PDFs, Office, etc. (hasta 15 MB). Se cargan dinámicamente en el expediente.</small>
+                <input type="file" id="tEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none" onchange="handleFilesSelected(event, 'create')" />
               </div>
               <div class="evidence-chips" id="createEvidenceChips"></div>
             </div>
@@ -585,7 +636,7 @@
         </button>
       </div>
       <div style="font-size:0.79rem; color:var(--c-muted);">
-        🔒 Las tareas marcadas con <b>👑 Control Jefe</b> están protegidas contra edición, cambio de fechas y eliminación.
+        📁 Las tareas se agrupan por mes; los meses anteriores inician plegados para mayor rapidez.
       </div>
     </div>
 
@@ -593,13 +644,19 @@
     <div class="card-panel" id="sectionPending">
       <div class="card-header">
         <h3>📋 Control de Tareas Activas (Pendientes)</h3>
-        <span style="font-size:0.8rem; opacity:0.9;">Evidencias ocultas en la fila; pulsa "Expediente" para consultarlas</span>
+        <span style="font-size:0.8rem; opacity:0.9;">Evidencias cargadas bajo demanda en "Expediente"</span>
       </div>
 
       <div class="filter-bar">
         <div class="filter-item search-item">
           <label>Buscar por título, descripción o avance</label>
           <input type="text" id="fPendSearch" class="form-control" placeholder="🔍 Escribe para filtrar..." oninput="renderPendingTasks()" />
+        </div>
+        <div class="filter-item">
+          <label>Mes de Creación</label>
+          <select id="fPendMonth" class="form-control" onchange="renderPendingTasks()">
+            <option value="ALL">Todos los meses</option>
+          </select>
         </div>
         <div class="filter-item">
           <label>Control / Propiedad</label>
@@ -659,13 +716,19 @@
     <div class="card-panel" id="sectionHistory" style="display:none;">
       <div class="card-header">
         <h3>✅ Historial de Tareas Finalizadas</h3>
-        <span style="font-size:0.8rem; opacity:0.9;">Auditoría completa de cumplimiento, avances, responsable de cierre y evidencias</span>
+        <span style="font-size:0.8rem; opacity:0.9;">Agrupado por mes de cierre con auditoría completa</span>
       </div>
 
       <div class="filter-bar">
         <div class="filter-item search-item">
           <label>Buscar en Historial</label>
           <input type="text" id="fHistSearch" class="form-control" placeholder="🔍 Palabra clave, solución, quien cerró..." oninput="renderHistoryTasks()" />
+        </div>
+        <div class="filter-item">
+          <label>Mes de Cierre</label>
+          <select id="fHistMonth" class="form-control" onchange="renderHistoryTasks()">
+            <option value="ALL">Todos los meses</option>
+          </select>
         </div>
         <div class="filter-item">
           <label>Control / Propiedad</label>
@@ -698,14 +761,6 @@
             <option value="ONTIME">🟢 En Plazo</option>
             <option value="LATE">🔴 Con Retraso</option>
           </select>
-        </div>
-        <div class="filter-item">
-          <label>Cerrada Desde</label>
-          <input type="date" id="fHistFrom" class="form-control" onchange="renderHistoryTasks()" />
-        </div>
-        <div class="filter-item">
-          <label>Cerrada Hasta</label>
-          <input type="date" id="fHistTo" class="form-control" onchange="renderHistoryTasks()" />
         </div>
         <button class="btn btn-outline" onclick="clearHistoryFilters()">Limpiar</button>
       </div>
@@ -756,24 +811,24 @@
           </div>
 
           <div class="form-group">
-            <label>Evidencia del Avance (Opcional - Soporta Ctrl + V)</label>
+            <label>Evidencia del Avance (Máx. 15 MB - Soporta Ctrl + V)</label>
             <div class="evidence-dropzone" onclick="document.getElementById('fuEvidenceInput').click()">
               <p>📎 Haz clic para adjuntar evidencia del avance o presiona <b>Ctrl + V</b></p>
               <small>La tarea seguirá en estado PENDIENTE.</small>
-              <input type="file" id="fuEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none" onchange="handleFilesSelected(event, 'followup')" />
+              <input type="file" id="fuEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none" onchange="handleFilesSelected(event, 'followup')" />
             </div>
             <div class="evidence-chips" id="followupEvidenceChips"></div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalFollowup')">Cancelar</button>
-          <button type="submit" class="btn btn-turquoise">💾 Guardar Avance</button>
+          <button type="submit" id="btnFollowupSubmit" class="btn btn-turquoise">💾 Guardar Avance</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 2: FINALIZAR TAREA (CON SELECTOR DE QUIÉN FINALIZA) -->
+  <!-- MODAL 2: FINALIZAR TAREA -->
   <div class="modal-backdrop" id="modalFinalize">
     <div class="modal-content">
       <div class="modal-header">
@@ -799,18 +854,18 @@
           </div>
 
           <div class="form-group">
-            <label>Evidencia de Finalización (Opcional - Soporta Ctrl + V)</label>
+            <label>Evidencia de Finalización (Máx. 15 MB - Soporta Ctrl + V)</label>
             <div class="evidence-dropzone" onclick="document.getElementById('finEvidenceInput').click()">
               <p>📎 Haz clic para adjuntar la evidencia de cierre o presiona <b>Ctrl + V</b></p>
-              <small>La hora de cierre se registrará con el reloj oficial del servidor.</small>
-              <input type="file" id="finEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none" onchange="handleFilesSelected(event, 'finalize')" />
+              <small>Se guardará en la carpeta del mes correspondiente en Drive.</small>
+              <input type="file" id="finEvidenceInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none" onchange="handleFilesSelected(event, 'finalize')" />
             </div>
             <div class="evidence-chips" id="finalizeEvidenceChips"></div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalFinalize')">Cancelar</button>
-          <button type="submit" class="btn btn-lime">✅ Confirmar y Finalizar</button>
+          <button type="submit" id="btnFinalizeSubmit" class="btn btn-lime">✅ Confirmar y Finalizar</button>
         </div>
       </form>
     </div>
@@ -860,8 +915,13 @@
               <input type="date" id="edDueDate" class="form-control" required />
             </div>
             <div class="form-group col-12">
-              <label>Solicitado por / Origen</label>
-              <input type="text" id="edRequester" class="form-control" />
+              <label>Solicitado por / Origen *</label>
+              <select id="edRequesterSelect" class="form-control" onchange="toggleOtherRequester('edit')" required>
+                <option value="Equipo TICS / ITS">Equipo TICS / ITS</option>
+                <option value="Jefe TICS / ITS">Jefe TICS / ITS</option>
+                <option value="OTRO">Otro (especificar...)</option>
+              </select>
+              <input type="text" id="edRequesterOther" class="form-control" placeholder="Escribe quién solicita..." style="display:none; margin-top:4px;" />
             </div>
             <div class="form-group col-12">
               <label>Descripción *</label>
@@ -870,18 +930,18 @@
           </div>
           <div id="editBossReleaseBox" style="display:none; background:#fffbeb; border:1px solid #fcd34d; padding:10px 12px; border-radius:8px; justify-content:space-between; align-items:center; gap:10px;">
             <span style="font-size:0.8rem; color:#92400e;"><b>👑 Bajo Control del Jefe:</b> Los técnicos no pueden editar ni borrar esta tarea.</span>
-            <button type="button" class="btn btn-sm btn-outline" onclick="releaseControlFromEdit()">🔓 Liberar a Operativa</button>
+            <button type="button" id="btnReleaseControl" class="btn btn-sm btn-outline" onclick="releaseControlFromEdit(this)">🔓 Liberar a Operativa</button>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('modalEditTask')">Cancelar</button>
-          <button type="submit" class="btn btn-lime">💾 Guardar Cambios</button>
+          <button type="submit" id="btnEditSubmit" class="btn btn-lime">💾 Guardar Cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 4: EXPEDIENTE COMPLETO -->
+  <!-- MODAL 4: EXPEDIENTE COMPLETO (CARGA DINÁMICA DE EVIDENCIAS) -->
   <div class="modal-backdrop" id="modalDetail">
     <div class="modal-content modal-lg">
       <div class="modal-header">
@@ -895,7 +955,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: ACCESO CON SELECCIÓN DE ROL Y DETECCIÓN DE CLAVE SIN ASIGNAR -->
+  <!-- MODAL 5: ACCESO JEFE / DEV -->
   <div class="modal-backdrop" id="modalAuth">
     <div class="modal-content" style="max-width:480px;">
       <div class="modal-header">
@@ -905,18 +965,16 @@
       <form onsubmit="submitAuthForm(event)">
         <div class="modal-body">
 
-          <!-- Paso 0 (Solo si aún no hay URL de nube en este equipo) -->
           <div id="authUrlSetupBox" style="display:none; background:#f5f8f7; padding:12px; border-radius:8px; border:1px solid var(--c-border);">
             <div class="form-group">
               <label>Primero conecta la URL de Google Apps Script (/exec)</label>
               <div style="display:flex; gap:6px;">
                 <input type="url" id="authOverrideUrl" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;" />
-                <button type="button" class="btn btn-turquoise" onclick="checkAuthStatusFromUrl()">🔌 Conectar</button>
+                <button type="button" id="btnConnectUrl" class="btn btn-turquoise" onclick="checkAuthStatusFromUrl(this)">🔌 Conectar</button>
               </div>
             </div>
           </div>
 
-          <!-- Paso 1: Elegir Rol -->
           <div class="form-group">
             <label>1. Escoge el rol al que deseas ingresar</label>
             <div class="role-selector-grid">
@@ -933,10 +991,8 @@
             </div>
           </div>
 
-          <!-- Aviso dinámico según si el rol tiene clave asignada o no -->
           <div id="authDynamicNotice" class="auth-notice-box auth-notice-ready" style="display:none;"></div>
 
-          <!-- Campos para INGRESAR (cuando ya hay contraseña asignada) -->
           <div id="authLoginFields" style="display:none;">
             <div class="form-group">
               <label id="authPinLabel">2. Ingresa la contraseña del rol</label>
@@ -944,7 +1000,6 @@
             </div>
           </div>
 
-          <!-- Campos para CREAR CLAVE POR PRIMERA VEZ (cuando NO se ha asignado ninguna) -->
           <div id="authSetupFields" style="display:none; flex-direction:column; gap:10px;">
             <div class="form-group">
               <label>2. Crea una contraseña para este rol (mín. 4 caracteres)</label>
@@ -966,7 +1021,7 @@
     </div>
   </div>
 
-  <!-- MODAL 6: CAMBIAR CONTRASEÑA DESDE LA INTERFAZ -->
+  <!-- MODAL 6: CAMBIAR CONTRASEÑA -->
   <div class="modal-backdrop" id="modalChangePin">
     <div class="modal-content" style="max-width:440px;">
       <div class="modal-header">
@@ -997,7 +1052,7 @@
     </div>
   </div>
 
-  <!-- MODAL 7: GESTIONAR TÉCNICOS (JEFE / DEV) -->
+  <!-- MODAL 7: GESTIONAR TÉCNICOS -->
   <div class="modal-backdrop" id="modalTechs">
     <div class="modal-content" style="max-width:480px;">
       <div class="modal-header">
@@ -1007,7 +1062,7 @@
       <div class="modal-body">
         <form onsubmit="addTechnician(event)" style="display:flex; gap:8px;">
           <input type="text" id="newTechName" class="form-control" placeholder="Nombre del técnico..." style="flex:1;" required />
-          <button type="submit" class="btn btn-lime">➕ Agregar</button>
+          <button type="submit" id="btnAddTech" class="btn btn-lime">➕ Agregar</button>
         </form>
         <div id="techListContainer" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
       </div>
@@ -1017,7 +1072,7 @@
     </div>
   </div>
 
-  <!-- MODAL 8: CONFIGURACIÓN NUBE (EXCLUSIVO MODO DEV / JEFE) -->
+  <!-- MODAL 8: CONFIGURACIÓN NUBE -->
   <div class="modal-backdrop" id="modalCloud">
     <div class="modal-content" style="max-width:560px;">
       <div class="modal-header">
@@ -1026,14 +1081,14 @@
       </div>
       <div class="modal-body">
         <p style="font-size:0.85rem; color:var(--c-muted); line-height:1.45;">
-          Apartado restringido para configurar el enlace de Google Apps Script (<code>/exec</code>) en este equipo. Para dejarlo fijo en todos los PCs, pégalo también en <code>DEFAULT_CLOUD_URL</code> antes de subir a GitHub.
+          Apartado restringido para configurar el enlace de Google Apps Script (<code>/exec</code>) en este equipo. Para dejarlo fijo en todos los PCs, pégalo también en <code>DEFAULT_CLOUD_URL</code> en GitHub.
         </p>
         <div class="form-group">
           <label>URL del Puente Google Apps Script (/exec)</label>
           <input type="url" id="cloudUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-turquoise" onclick="saveCloudConfigAndPull()">🔗 Guardar URL y Sincronizar</button>
+          <button type="button" id="btnSaveCloudUrl" class="btn btn-turquoise" onclick="saveCloudConfigAndPull(this)">🔗 Guardar URL y Sincronizar</button>
         </div>
       </div>
       <div class="modal-footer">
@@ -1042,11 +1097,56 @@
     </div>
   </div>
 
+  <!-- MODAL 9: BACKUP POR MES Y DEPURACIÓN -->
+  <div class="modal-backdrop" id="modalBackupPurge">
+    <div class="modal-content" style="max-width:540px;">
+      <div class="modal-header">
+        <h3>💾 Backup por Mes y Depuración</h3>
+        <button class="modal-close" onclick="closeModal('modalBackupPurge')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Selecciona el alcance del respaldo</label>
+          <select id="bpMonthSelect" class="form-control" onchange="updateBackupPurgeUI()">
+            <option value="ALL">📦 Todo el sistema (todas las tareas y técnicos)</option>
+          </select>
+        </div>
+
+        <div style="background:#f4f8f7; padding:12px; border-radius:8px; border:1px solid var(--c-border); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700; font-size:0.88rem; color:var(--c-dark);" id="bpSummaryTitle">Respaldo completo</div>
+            <small style="color:var(--c-muted);" id="bpSummaryCount">0 tareas seleccionadas</small>
+          </div>
+          <button type="button" class="btn btn-lime" onclick="downloadSelectedBackup()">⬇️ Descargar Backup JSON</button>
+        </div>
+
+        <!-- SECCIÓN DE DEPURACIÓN (SOLO CUANDO SE ELIGE UN MES ESPECÍFICO) -->
+        <div id="bpPurgeSection" style="display:none; background:#fffbeb; border:1px solid #fcd34d; padding:14px; border-radius:8px; flex-direction:column; gap:10px;">
+          <div style="font-weight:800; font-size:0.88rem; color:#92400e;">🧹 Depuración del mes seleccionado (recomendado tras descargar el backup)</div>
+          <p style="font-size:0.8rem; color:#78350f; line-height:1.4;">
+            El JSON principal guarda solo texto y referencias a Drive; las evidencias viven en la carpeta del mes en Drive. Elige qué deseas depurar:
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnPurgeMedia" class="btn btn-sm btn-outline" onclick="executeMonthPurge('MEDIA_ONLY', this)">
+              🖼️ Depurar solo multimedia del mes
+            </button>
+            <button type="button" id="btnPurgeCompleted" class="btn btn-sm btn-danger" onclick="executeMonthPurge('COMPLETED_TASKS', this)">
+              🗑️ Depurar tareas finalizadas del mes
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalBackupPurge')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Evidencia" />
     <div style="display:flex; gap:12px;">
-      <a id="lightboxDownload" href="" download="evidencia.png" class="btn btn-lime" onclick="event.stopPropagation()">⬇️ Descargar Imagen</a>
+      <a id="lightboxDownload" href="" download="evidencia.jpg" class="btn btn-lime" onclick="event.stopPropagation()">⬇️ Descargar Imagen</a>
       <button class="btn btn-outline-light" onclick="closeLightbox()">✕ Cerrar Vista</button>
     </div>
   </div>
@@ -1058,23 +1158,35 @@
     /*************************************************************************
      * PEGA AQUÍ TU URL "/exec" DE GOOGLE APPS SCRIPT ANTES DE SUBIR A GITHUB:
      *************************************************************************/
-    const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzP5vKqz8aoKB_6a99N9-3yVaQdgpJjl5RkzNkSgqip9rBde64Y0mggEA7NILG6PZgE/exec";
+    const DEFAULT_CLOUD_URL = "";
 
-    const STORAGE_KEY_TASKS = 'esomos_tareas_module_v2';
-    const STORAGE_KEY_TECHS = 'esomos_tecnicos_module_v2';
-    const STORAGE_KEY_CLOUD_URL = 'esomos_tareas_cloud_url_v2';
+    const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+    const STORAGE_KEY_TASKS = 'esomos_tareas_module_v3';
+    const STORAGE_KEY_TECHS = 'esomos_tecnicos_module_v3';
+    const STORAGE_KEY_CLOUD_URL = 'esomos_tareas_cloud_url_v3';
     const SESSION_ROLE_KEY = 'esomos_session_role';
     const SESSION_PIN_KEY = 'esomos_session_pin';
+
+    const PRESET_REQUESTERS = ['Equipo TICS / ITS', 'Jefe TICS / ITS'];
 
     let tasks = [];
     let technicians = [];
     let isSyncing = false;
-    let currentRole = sessionStorage.getItem(SESSION_ROLE_KEY) || 'TECNICO'; // 'TECNICO' | 'DEV' | 'JEFE'
+    let currentRole = sessionStorage.getItem(SESSION_ROLE_KEY) || 'TECNICO';
     let currentPin = sessionStorage.getItem(SESSION_PIN_KEY) || '';
 
-    // Estado de claves en el servidor (null = aún no verificado)
     let authStatus = { hasBossPin: null, hasDevPin: null };
     let selectedModalRole = 'JEFE';
+
+    // Estado de meses plegados (por defecto solo el mes más reciente queda abierto)
+    const collapsedMonths = {
+      pending: {},
+      history: {}
+    };
+    let monthCollapseInitialized = { pending: false, history: false };
+
+    // Caché en memoria de evidencias cargadas dinámicamente en esta sesión
+    const loadedEvidenceCache = {}; // driveFileId -> dataUrl
 
     const tempEvidences = { create: [], followup: [], finalize: [] };
 
@@ -1093,7 +1205,6 @@
         updateSyncIndicator('error', 'Sin URL Nube (Pulsa Acceso)');
       }
 
-      // Auto-sincronización cada 60s
       setInterval(() => {
         const anyModalOpen = document.querySelector('.modal-backdrop.active');
         if (getCloudUrl() && !anyModalOpen && !isSyncing) {
@@ -1101,6 +1212,67 @@
         }
       }, 60000);
     });
+
+    /*************************************************************************
+     * SPINNER DE CARGA EN BOTONES
+     *************************************************************************/
+    function setBtnLoading(btn, loading, loadingLabel = 'Procesando...') {
+      if (!btn) return;
+      if (loading) {
+        if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="btn-spinner"></span> ${loadingLabel}`;
+      } else {
+        btn.disabled = false;
+        if (btn.dataset.origHtml) {
+          btn.innerHTML = btn.dataset.origHtml;
+          delete btn.dataset.origHtml;
+        }
+      }
+    }
+
+    /*************************************************************************
+     * DESPLEGABLE SOLICITADO POR / ORIGEN + OPCIÓN OTRO
+     *************************************************************************/
+    function toggleOtherRequester(mode) {
+      const sel = document.getElementById(mode === 'create' ? 'tRequesterSelect' : 'edRequesterSelect');
+      const otherInput = document.getElementById(mode === 'create' ? 'tRequesterOther' : 'edRequesterOther');
+      const isOther = sel.value === 'OTRO';
+      otherInput.style.display = isOther ? 'block' : 'none';
+      otherInput.required = isOther;
+      if (isOther) otherInput.focus();
+      else otherInput.value = '';
+    }
+
+    function getRequesterValue(mode) {
+      const sel = document.getElementById(mode === 'create' ? 'tRequesterSelect' : 'edRequesterSelect');
+      const otherInput = document.getElementById(mode === 'create' ? 'tRequesterOther' : 'edRequesterOther');
+      if (sel.value === 'OTRO') return otherInput.value.trim() || 'Otro';
+      return sel.value;
+    }
+
+    function setRequesterValue(mode, val) {
+      const sel = document.getElementById(mode === 'create' ? 'tRequesterSelect' : 'edRequesterSelect');
+      const otherInput = document.getElementById(mode === 'create' ? 'tRequesterOther' : 'edRequesterOther');
+      const cleanVal = String(val || '').trim();
+
+      if (PRESET_REQUESTERS.includes(cleanVal)) {
+        sel.value = cleanVal;
+        otherInput.style.display = 'none';
+        otherInput.required = false;
+        otherInput.value = '';
+      } else if (cleanVal) {
+        sel.value = 'OTRO';
+        otherInput.style.display = 'block';
+        otherInput.required = true;
+        otherInput.value = cleanVal;
+      } else {
+        sel.value = 'Equipo TICS / ITS';
+        otherInput.style.display = 'none';
+        otherInput.required = false;
+        otherInput.value = '';
+      }
+    }
 
     function getCloudUrl() {
       const custom = localStorage.getItem(STORAGE_KEY_CLOUD_URL);
@@ -1118,7 +1290,7 @@
     }
 
     /*************************************************************************
-     * GESTIÓN DE ROLES Y CONTRASEÑAS DINÁMICAS (SIN TOCAR EL SCRIPT)
+     * GESTIÓN DE ROLES Y CONTRASEÑAS
      *************************************************************************/
     function applyRoleUI() {
       const body = document.body;
@@ -1129,7 +1301,6 @@
       const btnLogin = document.getElementById('btnAuthLogin');
       const btnLogout = document.getElementById('btnAuthLogout');
       const createHint = document.getElementById('createModeHint');
-      const reqInput = document.getElementById('tRequester');
 
       body.classList.remove('role-jefe', 'role-dev');
       header.classList.remove('role-jefe', 'role-dev');
@@ -1142,27 +1313,28 @@
         rolePill.classList.add('is-jefe');
         rolePill.textContent = '👑 Modo Jefe Activo';
         banner.classList.add('show-jefe');
-        bannerText.textContent = '👑 MODO JEFE ACTIVO: Tienes control total (tareas bloqueadas, tomar control, editar fechas, eliminar, reabrir, técnicos y nube).';
+        bannerText.textContent = '👑 MODO JEFE ACTIVO: Tienes control total (tareas bloqueadas, tomar control, editar fechas, eliminar, reabrir, técnicos, backup mensual y nube).';
         btnLogin.style.display = 'none';
         btnLogout.style.display = 'inline-flex';
         createHint.textContent = '👑 Se creará bajo Control del Jefe (Bloqueada)';
-        if (reqInput.value === 'Equipo TICS / ITS') reqInput.value = 'Jefe TICS / ITS';
+        setRequesterValue('create', 'Jefe TICS / ITS');
       } else if (currentRole === 'DEV') {
         body.classList.add('role-dev');
         header.classList.add('role-dev');
         rolePill.classList.add('is-dev');
         rolePill.textContent = '💻 Modo Dev Activo';
         banner.classList.add('show-dev');
-        bannerText.textContent = '💻 MODO DEV ACTIVO: Acceso habilitado a Configuración de Nube, Respaldo/Importación JSON y Gestión de Técnicos.';
+        bannerText.textContent = '💻 MODO DEV ACTIVO: Acceso habilitado a Nube, Migración a Drive, Backup/Depuración mensual, JSON y Técnicos.';
         btnLogin.style.display = 'none';
         btnLogout.style.display = 'inline-flex';
         createHint.textContent = '🛠️ Se creará como Operativa';
+        setRequesterValue('create', 'Equipo TICS / ITS');
       } else {
         rolePill.textContent = '🛠️ Modo Técnico';
         btnLogin.style.display = 'inline-flex';
         btnLogout.style.display = 'none';
         createHint.textContent = '🛠️ Se creará como Operativa';
-        if (reqInput.value === 'Jefe TICS / ITS') reqInput.value = 'Equipo TICS / ITS';
+        setRequesterValue('create', 'Equipo TICS / ITS');
       }
     }
 
@@ -1185,13 +1357,10 @@
       document.getElementById('modalAuth').classList.add('active');
       updateAuthModalStateUI();
 
-      // Consultar estado actualizado de las claves directo en el servidor
-      if (url) {
-        await refreshAuthStatus(url);
-      }
+      if (url) await refreshAuthStatus(url);
     }
 
-    async function checkAuthStatusFromUrl() {
+    async function checkAuthStatusFromUrl(btn) {
       const url = document.getElementById('authOverrideUrl').value.trim();
       const errBox = document.getElementById('authErrorMsg');
       errBox.style.display = 'none';
@@ -1200,7 +1369,10 @@
         errBox.style.display = 'block';
         return;
       }
+      setBtnLoading(btn, true, 'Conectando...');
       const ok = await refreshAuthStatus(url);
+      setBtnLoading(btn, false);
+
       if (ok) {
         localStorage.setItem(STORAGE_KEY_CLOUD_URL, url);
         document.getElementById('authUrlSetupBox').style.display = 'none';
@@ -1227,11 +1399,11 @@
           updateAuthModalStateUI();
           return true;
         }
-        throw new Error(res?.error || 'Respuesta inválida del servidor.');
+        throw new Error(res?.error || 'Respuesta inválida.');
       } catch (err) {
         authStatus = { hasBossPin: null, hasDevPin: null };
         updateAuthModalStateUI();
-        errBox.textContent = '⚠️ No se pudo verificar el estado de contraseñas en el servidor. Revisa tu URL /exec.';
+        errBox.textContent = '⚠️ No se pudo verificar el estado de contraseñas en el servidor.';
         errBox.style.display = 'block';
         return false;
       }
@@ -1264,6 +1436,8 @@
 
       const hasPin = selectedModalRole === 'JEFE' ? authStatus.hasBossPin : authStatus.hasDevPin;
       const roleName = selectedModalRole === 'JEFE' ? 'Modo Jefe' : 'Modo Dev';
+
+      delete submitBtn.dataset.origHtml;
 
       if (hasPin === null) {
         notice.style.display = 'block';
@@ -1309,7 +1483,6 @@
 
       const hasPin = selectedModalRole === 'JEFE' ? authStatus.hasBossPin : authStatus.hasDevPin;
 
-      // CASO A: ASIGNAR CONTRASEÑA POR PRIMERA VEZ
       if (hasPin === false) {
         const newPin = document.getElementById('authNewPinInput').value.trim();
         const confirmPin = document.getElementById('authConfirmPinInput').value.trim();
@@ -1325,10 +1498,8 @@
           return;
         }
 
+        setBtnLoading(submitBtn, true, 'Guardando clave...');
         try {
-          submitBtn.disabled = true;
-          submitBtn.textContent = '⏳ Guardando clave...';
-
           const resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1343,7 +1514,6 @@
             currentPin = newPin;
             sessionStorage.setItem(SESSION_ROLE_KEY, currentRole);
             sessionStorage.setItem(SESSION_PIN_KEY, currentPin);
-            if (res.data) applyServerData(res.data);
 
             applyRoleUI();
             closeModal('modalAuth');
@@ -1358,13 +1528,12 @@
           errBox.textContent = '⚠️ Error de conexión al guardar la contraseña.';
           errBox.style.display = 'block';
         } finally {
-          submitBtn.disabled = false;
-          updateAuthModalStateUI();
+          setBtnLoading(submitBtn, false);
+          if (document.getElementById('modalAuth').classList.contains('active')) updateAuthModalStateUI();
         }
         return;
       }
 
-      // CASO B: VALIDAR CONTRASEÑA EXISTENTE
       const pin = document.getElementById('authPinInput').value.trim();
       if (!pin) {
         errBox.textContent = '⚠️ Ingresa la contraseña.';
@@ -1372,10 +1541,8 @@
         return;
       }
 
+      setBtnLoading(submitBtn, true, 'Verificando...');
       try {
-        submitBtn.disabled = true;
-        submitBtn.textContent = '⏳ Verificando...';
-
         const resp = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1393,7 +1560,6 @@
 
           applyRoleUI();
           closeModal('modalAuth');
-          await pullFromCloud(false);
           renderAll();
           showToast(currentRole === 'JEFE' ? '👑 Modo Jefe activado' : '💻 Modo Dev activado');
         } else {
@@ -1408,10 +1574,8 @@
         errBox.textContent = '⚠️ Error al conectar con el servidor.';
         errBox.style.display = 'block';
       } finally {
-        submitBtn.disabled = false;
-        if (document.getElementById('modalAuth').classList.contains('active')) {
-          updateAuthModalStateUI();
-        }
+        setBtnLoading(submitBtn, false);
+        if (document.getElementById('modalAuth').classList.contains('active')) updateAuthModalStateUI();
       }
     }
 
@@ -1446,19 +1610,12 @@
         return;
       }
 
+      setBtnLoading(btn, true, 'Actualizando...');
       try {
-        btn.disabled = true;
-        btn.textContent = '⏳ Actualizando...';
-
         const resp = await fetch(getCloudUrl(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'change_pin',
-            targetRole: currentRole,
-            pin: cur,
-            newPin: nw
-          }),
+          body: JSON.stringify({ action: 'change_pin', targetRole: currentRole, pin: cur, newPin: nw }),
           redirect: 'follow'
         });
         const res = await resp.json();
@@ -1476,8 +1633,7 @@
         errBox.textContent = '⚠️ Error de conexión con el servidor.';
         errBox.style.display = 'block';
       } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 Actualizar Clave';
+        setBtnLoading(btn, false);
       }
     }
 
@@ -1499,13 +1655,14 @@
     /*************************************************************************
      * COMUNICACIÓN CON SERVIDOR (GOOGLE APPS SCRIPT)
      *************************************************************************/
-    async function pullFromCloud(showNotification = false) {
+    async function pullFromCloud(showNotification = false, triggerBtn = null) {
       const url = getCloudUrl();
       if (!url) {
         updateSyncIndicator('error', 'Sin URL Nube');
         return;
       }
 
+      setBtnLoading(triggerBtn, true, 'Sincronizando...');
       try {
         isSyncing = true;
         updateSyncIndicator('syncing', 'Sincronizando...');
@@ -1527,6 +1684,7 @@
         if (showNotification) showToast('⚠️ No se pudo conectar con Google Drive');
       } finally {
         isSyncing = false;
+        setBtnLoading(triggerBtn, false);
       }
     }
 
@@ -1555,7 +1713,26 @@
         const result = await resp.json();
         if (result && result.ok) {
           if (result.authStatus) authStatus = result.authStatus;
-          if (result.data) applyServerData(result.data);
+
+          if (result.data) {
+            applyServerData(result.data);
+          } else if (result.task) {
+            const idx = tasks.findIndex(t => t.id === result.task.id);
+            if (idx >= 0) tasks[idx] = result.task;
+            else tasks.unshift(result.task);
+            saveLocalCacheSafe();
+            renderAll();
+          } else if (result.deletedTaskId) {
+            tasks = tasks.filter(t => t.id !== result.deletedTaskId);
+            saveLocalCacheSafe();
+            renderAll();
+          } else if (Array.isArray(result.technicians)) {
+            technicians = result.technicians;
+            localStorage.setItem(STORAGE_KEY_TECHS, JSON.stringify(technicians));
+            renderTechSelectors();
+            renderAll();
+          }
+
           const timeStr = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
           updateSyncIndicator('online', `Sincronizado (${timeStr})`);
           return result;
@@ -1577,16 +1754,20 @@
     }
 
     function applyServerData(data) {
-      if (Array.isArray(data.tasks)) {
-        tasks = data.tasks;
-        try { localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(tasks)); } catch (e) {}
-      }
+      if (Array.isArray(data.tasks)) tasks = data.tasks;
       if (Array.isArray(data.technicians) && data.technicians.length > 0) {
         technicians = data.technicians;
         localStorage.setItem(STORAGE_KEY_TECHS, JSON.stringify(technicians));
         renderTechSelectors();
       }
+      saveLocalCacheSafe();
       renderAll();
+    }
+
+    function saveLocalCacheSafe() {
+      try {
+        localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(tasks));
+      } catch (e) {}
     }
 
     function loadLocalCache() {
@@ -1605,13 +1786,15 @@
       document.getElementById('modalCloud').classList.add('active');
     }
 
-    async function saveCloudConfigAndPull() {
+    async function saveCloudConfigAndPull(btn) {
       if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
       const val = document.getElementById('cloudUrlInput').value.trim();
       if (val) {
         localStorage.setItem(STORAGE_KEY_CLOUD_URL, val);
-        closeModal('modalCloud');
+        setBtnLoading(btn, true, 'Sincronizando...');
         await pullFromCloud(true);
+        setBtnLoading(btn, false);
+        closeModal('modalCloud');
       } else {
         localStorage.removeItem(STORAGE_KEY_CLOUD_URL);
         updateSyncIndicator('error', 'Sin URL Nube');
@@ -1628,11 +1811,15 @@
     }
 
     /*************************************************************************
-     * EVIDENCIAS (ARCHIVOS + CTRL+V + COMPRESIÓN)
+     * EVIDENCIAS (LÍMITE 15 MB + CTRL+V + CARGA DINÁMICA BAJO DEMANDA)
      *************************************************************************/
     async function handleFilesSelected(event, targetKey) {
       const files = Array.from(event.target.files || []);
       for (const file of files) {
+        if (file.size > MAX_UPLOAD_BYTES) {
+          alert(`El archivo "${file.name}" (${(file.size / (1024*1024)).toFixed(1)} MB) supera el límite de 15 MB.`);
+          continue;
+        }
         const processed = await processFileToEvidence(file);
         if (processed) tempEvidences[targetKey].push(processed);
       }
@@ -1648,6 +1835,10 @@
         if (item.type.indexOf('image') !== -1) {
           const blob = item.getAsFile();
           if (blob) {
+            if (blob.size > MAX_UPLOAD_BYTES) {
+              alert('La captura pegada supera el límite de 15 MB.');
+              continue;
+            }
             let target = 'create';
             if (document.getElementById('modalFollowup').classList.contains('active')) target = 'followup';
             else if (document.getElementById('modalFinalize').classList.contains('active')) target = 'finalize';
@@ -1671,12 +1862,9 @@
         const reader = new FileReader();
 
         reader.onload = (e) => {
+          // Si es imagen muy liviana o captura, comprimimos suavemente a máx 1280px y 0.78
+          // pero respetando archivos hasta 15 MB sin rechazar documentos/PDFs
           if (!isImage) {
-            if (file.size > 2 * 1024 * 1024) {
-              alert(`El archivo "${file.name}" supera los 2MB recomendados.`);
-              resolve(null);
-              return;
-            }
             resolve({
               id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
               name: file.name,
@@ -1688,7 +1876,7 @@
             const img = new Image();
             img.onload = () => {
               const canvas = document.createElement('canvas');
-              const MAX_DIM = 1050;
+              const MAX_DIM = 1280;
               let w = img.width, h = img.height;
               if (w > h && w > MAX_DIM) { h *= MAX_DIM / w; w = MAX_DIM; }
               else if (h > MAX_DIM) { w *= MAX_DIM / h; h = MAX_DIM; }
@@ -1702,7 +1890,7 @@
                 name: file.name,
                 type: 'image/jpeg',
                 isImage: true,
-                dataUrl: canvas.toDataURL('image/jpeg', 0.74)
+                dataUrl: canvas.toDataURL('image/jpeg', 0.78)
               });
             };
             img.src = e.target.result;
@@ -1735,7 +1923,7 @@
     async function handleCreateTask(e) {
       e.preventDefault();
       const btn = document.getElementById('btnCreateSubmit');
-      btn.disabled = true;
+      setBtnLoading(btn, true, 'Creando tarea...');
 
       const payload = {
         title: document.getElementById('tTitle').value.trim(),
@@ -1743,13 +1931,13 @@
         category: document.getElementById('tCategory').value,
         criticality: document.getElementById('tCriticality').value,
         dueDate: document.getElementById('tDueDate').value,
-        requester: document.getElementById('tRequester').value.trim(),
+        requester: getRequesterValue('create'),
         description: document.getElementById('tDescription').value.trim(),
         initialEvidences: [...tempEvidences.create]
       };
 
       const res = await sendCloudAction('create_task', payload);
-      btn.disabled = false;
+      setBtnLoading(btn, false);
 
       if (res.ok) {
         resetCreateForm();
@@ -1760,7 +1948,7 @@
     function resetCreateForm() {
       document.getElementById('createTaskForm').reset();
       setDefaultDueDate();
-      document.getElementById('tRequester').value = currentRole === 'JEFE' ? 'Jefe TICS / ITS' : 'Equipo TICS / ITS';
+      setRequesterValue('create', currentRole === 'JEFE' ? 'Jefe TICS / ITS' : 'Equipo TICS / ITS');
       tempEvidences.create = [];
       renderEvidenceChips('create');
     }
@@ -1785,12 +1973,17 @@
 
     async function submitFollowup(e) {
       e.preventDefault();
+      const btn = document.getElementById('btnFollowupSubmit');
+      setBtnLoading(btn, true, 'Guardando avance...');
+
       const res = await sendCloudAction('add_followup', {
         taskId: document.getElementById('fuTaskId').value,
         author: document.getElementById('fuAuthor').value,
         text: document.getElementById('fuText').value.trim(),
         evidences: [...tempEvidences.followup]
       });
+
+      setBtnLoading(btn, false);
       if (res.ok) {
         closeModal('modalFollowup');
         showToast('🔄 Seguimiento registrado (la tarea continúa pendiente)');
@@ -1812,12 +2005,17 @@
 
     async function submitFinalize(e) {
       e.preventDefault();
+      const btn = document.getElementById('btnFinalizeSubmit');
+      setBtnLoading(btn, true, 'Finalizando...');
+
       const res = await sendCloudAction('finalize_task', {
         taskId: document.getElementById('finTaskId').value,
         author: document.getElementById('finAuthor').value,
         text: document.getElementById('finText').value.trim(),
         evidences: [...tempEvidences.finalize]
       });
+
+      setBtnLoading(btn, false);
       if (res.ok) {
         closeModal('modalFinalize');
         showToast('🎉 Tarea finalizada y guardada en el Historial');
@@ -1839,7 +2037,7 @@
       document.getElementById('edCategory').value = task.category || 'General';
       document.getElementById('edCriticality').value = task.criticality;
       document.getElementById('edDueDate').value = task.dueDate;
-      document.getElementById('edRequester').value = task.requester || '';
+      setRequesterValue('edit', task.requester || 'Equipo TICS / ITS');
       document.getElementById('edDescription').value = task.description;
 
       const releaseBox = document.getElementById('editBossReleaseBox');
@@ -1850,6 +2048,9 @@
 
     async function submitEditTask(e) {
       e.preventDefault();
+      const btn = document.getElementById('btnEditSubmit');
+      setBtnLoading(btn, true, 'Guardando...');
+
       const res = await sendCloudAction('edit_task', {
         taskId: document.getElementById('edTaskId').value,
         title: document.getElementById('edTitle').value.trim(),
@@ -1857,38 +2058,44 @@
         category: document.getElementById('edCategory').value,
         criticality: document.getElementById('edCriticality').value,
         dueDate: document.getElementById('edDueDate').value,
-        requester: document.getElementById('edRequester').value.trim(),
+        requester: getRequesterValue('edit'),
         description: document.getElementById('edDescription').value.trim()
       });
+
+      setBtnLoading(btn, false);
       if (res.ok) {
         closeModal('modalEditTask');
         showToast('✏️ Cambios guardados y auditados en el expediente');
       }
     }
 
-    async function claimTaskControl(taskId) {
+    async function claimTaskControl(taskId, btn) {
       if (currentRole !== 'JEFE') return;
       const task = tasks.find(t => t.id === taskId);
       if (!task) return;
       if (!confirm(`¿Tomar control administrativo de ${task.code} ("${task.title}")?\n\nA partir de ahora los técnicos ya no podrán editar sus datos, cambiar fecha objetivo/criticidad, reabrirla ni eliminarla.`)) {
         return;
       }
+      setBtnLoading(btn, true, 'Bloqueando...');
       const res = await sendCloudAction('claim_task', { taskId });
+      setBtnLoading(btn, false);
       if (res.ok) showToast(`👑 Ahora tienes el control exclusivo de ${task.code}`);
     }
 
-    async function releaseControlFromEdit() {
+    async function releaseControlFromEdit(btn) {
       if (currentRole !== 'JEFE') return;
       const taskId = document.getElementById('edTaskId').value;
       if (!confirm('¿Liberar el control de esta tarea para que vuelva a ser editable por los técnicos?')) return;
+      setBtnLoading(btn, true, 'Liberando...');
       const res = await sendCloudAction('release_task', { taskId });
+      setBtnLoading(btn, false);
       if (res.ok) {
         closeModal('modalEditTask');
         showToast('🔓 Control liberado a Operativa');
       }
     }
 
-    async function reopenTask(taskId) {
+    async function reopenTask(taskId, btn) {
       const task = tasks.find(t => t.id === taskId);
       if (!task) return;
       if (!canModifyTask(task)) {
@@ -1898,11 +2105,13 @@
       const reason = prompt(`¿Motivo para reabrir la tarea ${task.code} ("${task.title}")? (Opcional):`);
       if (reason === null) return;
 
+      setBtnLoading(btn, true, 'Reabriendo...');
       const res = await sendCloudAction('reopen_task', { taskId, reason: reason.trim() });
+      setBtnLoading(btn, false);
       if (res.ok) showToast(`↩️ Tarea ${task.code} devuelta a Pendientes`);
     }
 
-    async function deleteTask(taskId) {
+    async function deleteTask(taskId, btn) {
       const task = tasks.find(t => t.id === taskId);
       if (!task) return;
       if (!canModifyTask(task)) {
@@ -1911,12 +2120,14 @@
       }
       if (!confirm(`¿Eliminar permanentemente la tarea ${task.code} ("${task.title}")?`)) return;
 
+      setBtnLoading(btn, true, '');
       const res = await sendCloudAction('delete_task', { taskId });
+      setBtnLoading(btn, false);
       if (res.ok) showToast(`🗑️ Tarea ${task.code} eliminada`);
     }
 
     /*************************************************************************
-     * EXPEDIENTE Y EVIDENCIAS
+     * EXPEDIENTE Y CARGA DINÁMICA DE EVIDENCIAS POR ELEMENTO
      *************************************************************************/
     function openDetailModal(taskId) {
       const task = tasks.find(t => t.id === taskId);
@@ -1945,7 +2156,7 @@
           </div>
           <div>
             <small style="color:var(--c-muted); font-weight:700;">SOLICITADO POR</small>
-            <div style="font-weight:700; margin-top:2px;">🗣️ ${escapeHtml(task.requester || 'Equipo')}</div>
+            <div style="font-weight:700; margin-top:2px;">🗣️ ${escapeHtml(task.requester || 'Equipo TICS / ITS')}</div>
             <small style="color:var(--c-muted);">Creada: ${formatDateTimeDisplay(task.createdAt)}</small>
           </div>
         </div>
@@ -2011,26 +2222,136 @@
 
     function renderEvidenceGalleryHTML(evidences) {
       if (!evidences || !evidences.length) return '';
-      return `<div class="evidence-gallery">` + evidences.map(ev => {
-        if (ev.isImage) {
+
+      return `<div class="evidence-gallery">` + evidences.map((ev, idx) => {
+        const safeId = 'ev_slot_' + encodeURIComponent(ev.driveFileId || ev.id || idx);
+        const encName = encodeURIComponent(ev.name || 'evidencia');
+        const encFileId = encodeURIComponent(ev.driveFileId || '');
+
+        // Caso 1: Aún conserva dataUrl local (antes de migrar)
+        if (ev.dataUrl) {
+          if (ev.isImage) {
+            return `
+              <div class="evidence-thumb-card">
+                <img class="loaded-img" src="${ev.dataUrl}" alt="${escapeHtml(ev.name)}" onclick="openLightboxFromUrl('${ev.id}', '${encName}')" />
+                <div class="evidence-thumb-meta">
+                  <span title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</span>
+                  <a href="${ev.dataUrl}" download="${escapeHtml(ev.name)}" title="Descargar">⬇️</a>
+                </div>
+              </div>`;
+          }
           return `
             <div class="evidence-thumb-card">
-              <img src="${ev.dataUrl}" alt="${escapeHtml(ev.name)}" onclick="openLightbox('${ev.dataUrl}', '${escapeHtml(ev.name)}')" />
+              <div class="evidence-file-box">📄</div>
               <div class="evidence-thumb-meta">
                 <span title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</span>
                 <a href="${ev.dataUrl}" download="${escapeHtml(ev.name)}" title="Descargar">⬇️</a>
               </div>
             </div>`;
         }
+
+        // Caso 2: Evidencia en Drive con carga dinámica por elemento
+        const cachedDataUrl = ev.driveFileId ? loadedEvidenceCache[ev.driveFileId] : null;
+        if (ev.isImage && cachedDataUrl) {
+          return `
+            <div class="evidence-thumb-card" id="${safeId}">
+              <img class="loaded-img" src="${cachedDataUrl}" alt="${escapeHtml(ev.name)}" onclick="loadAndOpenEvidence('${encFileId}', '${encName}', null)" />
+              <div class="evidence-thumb-meta">
+                <span title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</span>
+                <a href="${cachedDataUrl}" download="${escapeHtml(ev.name)}" title="Descargar">⬇️</a>
+              </div>
+            </div>`;
+        }
+
+        if (ev.isImage) {
+          return `
+            <div class="evidence-thumb-card" id="${safeId}">
+              <div class="evidence-lazy-box">
+                <span style="font-size:1.3rem;">🖼️</span>
+                <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px; font-size:0.69rem;" onclick="loadAndOpenEvidence('${encFileId}', '${encName}', this)">
+                  👁️ Cargar foto
+                </button>
+              </div>
+              <div class="evidence-thumb-meta">
+                <span title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</span>
+                ${ev.viewUrl ? `<a href="${escapeHtml(ev.viewUrl)}" target="_blank" rel="noopener" title="Abrir en Drive">↗️</a>` : ''}
+              </div>
+            </div>`;
+        }
+
+        // Documento / PDF u otro archivo: abrir directo en Drive o descargar bajo demanda
         return `
-          <div class="evidence-thumb-card">
+          <div class="evidence-thumb-card" id="${safeId}">
             <div class="evidence-file-box">📄</div>
             <div class="evidence-thumb-meta">
               <span title="${escapeHtml(ev.name)}">${escapeHtml(ev.name)}</span>
-              <a href="${ev.dataUrl}" download="${escapeHtml(ev.name)}" title="Descargar">⬇️</a>
+              ${ev.viewUrl
+                ? `<a href="${escapeHtml(ev.viewUrl)}" target="_blank" rel="noopener" title="Abrir archivo en Google Drive">↗️</a>`
+                : `<button type="button" style="background:none;border:none;cursor:pointer;" onclick="loadAndOpenEvidence('${encFileId}', '${encName}', null)" title="Descargar">⬇️</button>`}
             </div>
           </div>`;
       }).join('') + `</div>`;
+    }
+
+    async function loadAndOpenEvidence(encFileId, encName, btn) {
+      const fileId = decodeURIComponent(encFileId);
+      const name = decodeURIComponent(encName);
+      if (!fileId) return;
+
+      if (loadedEvidenceCache[fileId]) {
+        openLightbox(loadedEvidenceCache[fileId], name);
+        return;
+      }
+
+      const url = getCloudUrl();
+      if (!url) { alert('No hay URL de nube configurada.'); return; }
+
+      setBtnLoading(btn, true, 'Cargando...');
+      try {
+        const resp = await fetch(`${url}?action=get_file&fileId=${encodeURIComponent(fileId)}&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const res = await resp.json();
+        if (res && res.ok && res.file && res.file.dataUrl) {
+          loadedEvidenceCache[fileId] = res.file.dataUrl;
+          openLightbox(res.file.dataUrl, res.file.name || name);
+
+          // Reemplaza la caja perezosa por la miniatura cargada en la galería
+          const slot = document.getElementById('ev_slot_' + encodeURIComponent(fileId));
+          if (slot && res.file.isImage) {
+            slot.innerHTML = `
+              <img class="loaded-img" src="${res.file.dataUrl}" alt="${escapeHtml(name)}" onclick="openLightbox('${res.file.dataUrl}', '${escapeHtml(name)}')" />
+              <div class="evidence-thumb-meta">
+                <span title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+                <a href="${res.file.dataUrl}" download="${escapeHtml(name)}" title="Descargar">⬇️</a>
+              </div>
+            `;
+          }
+        } else {
+          alert('⚠️ No se pudo cargar el archivo desde Google Drive.');
+        }
+      } catch (err) {
+        alert('⚠️ Error de red al cargar la evidencia.');
+      } finally {
+        setBtnLoading(btn, false);
+      }
+    }
+
+    function openLightboxFromUrl(evId, encName) {
+      const name = decodeURIComponent(encName);
+      for (const t of tasks) {
+        const allEv = [
+          ...(t.initialEvidences || []),
+          ...((t.followups || []).flatMap(f => f.evidences || [])),
+          ...((t.closing && t.closing.evidences) || [])
+        ];
+        const found = allEv.find(e => e.id === evId);
+        if (found && found.dataUrl) {
+          openLightbox(found.dataUrl, name);
+          return;
+        }
+      }
     }
 
     function openLightbox(dataUrl, name) {
@@ -2044,9 +2365,157 @@
     function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
 
     /*************************************************************************
-     * RENDERIZADO DE TABLAS Y KPIS
+     * MIGRACIÓN BASE64 A DRIVE Y BACKUP / DEPURACIÓN POR MES
      *************************************************************************/
+    async function runBase64Migration(btn) {
+      if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
+      if (!confirm('¿Migrar todas las evidencias antiguas guardadas en Base64 hacia subcarpetas por mes (YYYY-MM) en tu Google Drive?\n\nEsto reducirá el peso del JSON conservando todas tus tareas y evidencias.')) {
+        return;
+      }
+      setBtnLoading(btn, true, 'Migrando...');
+      const res = await sendCloudAction('migrate_base64', {});
+      setBtnLoading(btn, false);
+      if (res.ok && res.stats) {
+        showToast(`📦 Migración lista: ${res.stats.migratedFiles} archivo(s) en ${res.stats.migratedTasks} tarea(s)`);
+      }
+    }
+
+    function openBackupPurgeModal() {
+      if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
+      const sel = document.getElementById('bpMonthSelect');
+      const monthsSet = new Set();
+      tasks.forEach(t => {
+        const mCreate = getTaskMonthKey(t);
+        const mClose = getClosingMonthKey(t);
+        if (mCreate) monthsSet.add(mCreate);
+        if (mClose) monthsSet.add(mClose);
+      });
+      const sortedMonths = Array.from(monthsSet).sort().reverse();
+      sel.innerHTML = `<option value="ALL">📦 Todo el sistema (todas las tareas y técnicos)</option>` +
+        sortedMonths.map(m => `<option value="${m}">📅 Mes ${formatMonthLabel(m)} (${m})</option>`).join('');
+      sel.value = 'ALL';
+      updateBackupPurgeUI();
+      document.getElementById('modalBackupPurge').classList.add('active');
+    }
+
+    function updateBackupPurgeUI() {
+      const monthVal = document.getElementById('bpMonthSelect').value;
+      const purgeSec = document.getElementById('bpPurgeSection');
+      const titleEl = document.getElementById('bpSummaryTitle');
+      const countEl = document.getElementById('bpSummaryCount');
+
+      if (monthVal === 'ALL') {
+        purgeSec.style.display = 'none';
+        titleEl.textContent = 'Respaldo completo del sistema';
+        countEl.textContent = `${tasks.length} tarea(s) en total`;
+      } else {
+        purgeSec.style.display = 'flex';
+        const matched = tasks.filter(t => getTaskMonthKey(t) === monthVal || (t.status === 'Finalizada' && getClosingMonthKey(t) === monthVal));
+        const closedMatched = tasks.filter(t => t.status === 'Finalizada' && getClosingMonthKey(t) === monthVal);
+        titleEl.textContent = `Respaldo del mes ${formatMonthLabel(monthVal)}`;
+        countEl.textContent = `${matched.length} tarea(s) vinculadas (${closedMatched.length} finalizadas en este mes)`;
+      }
+    }
+
+    function downloadSelectedBackup() {
+      const monthVal = document.getElementById('bpMonthSelect').value;
+      const isMonth = monthVal !== 'ALL';
+      const subset = isMonth
+        ? tasks.filter(t => getTaskMonthKey(t) === monthVal || (t.status === 'Finalizada' && getClosingMonthKey(t) === monthVal))
+        : tasks;
+
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        scope: isMonth ? monthVal : 'ALL',
+        technicians,
+        tasks: subset
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = isMonth
+        ? `Backup_Tareas_${monthVal}_${new Date().toISOString().slice(0,10)}.json`
+        : `Backup_Tareas_Completo_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(isMonth ? `💾 Backup del mes ${monthVal} descargado` : '💾 Backup completo descargado');
+    }
+
+    async function executeMonthPurge(mode, btn) {
+      if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
+      const monthKey = document.getElementById('bpMonthSelect').value;
+      if (!monthKey || monthKey === 'ALL') return;
+
+      const msg = mode === 'MEDIA_ONLY'
+        ? `¿Depurar SOLO las evidencias multimedia del mes ${monthKey}?\n\nSe quitarán las fotos/archivos de las tareas de ese mes y se enviarán a la papelera de Drive, conservando todo el texto y seguimiento.`
+        : `¿Depurar las tareas FINALIZADAS del mes ${monthKey}?\n\nAsegúrate de haber descargado primero el Backup JSON de este mes. Las tareas pendientes se conservarán.`;
+
+      if (!confirm(msg)) return;
+
+      setBtnLoading(btn, true, 'Depurando...');
+      const res = await sendCloudAction('purge_month', { monthKey, mode });
+      setBtnLoading(btn, false);
+
+      if (res.ok) {
+        updateBackupPurgeUI();
+        showToast(`🧹 Depuración completada (${res.affectedCount || 0} registro(s) afectados)`);
+      }
+    }
+
+    /*************************************************************************
+     * RENDERIZADO POR BLOQUES MENSUALES Y KPIS
+     *************************************************************************/
+    function getTaskMonthKey(t) {
+      return (t.createdAt || '').slice(0, 7) || (t.dueDate || '').slice(0, 7) || 'SIN-FECHA';
+    }
+
+    function getClosingMonthKey(t) {
+      return ((t.closing && t.closing.date) || t.createdAt || '').slice(0, 7) || 'SIN-FECHA';
+    }
+
+    function formatMonthLabel(ym) {
+      if (!/^\d{4}-\d{2}$/.test(ym)) return ym;
+      const [y, m] = ym.split('-');
+      const names = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      const idx = parseInt(m, 10) - 1;
+      return `${names[idx] || m} ${y}`;
+    }
+
+    function populateMonthFilters() {
+      const pendMonths = Array.from(new Set(tasks.filter(t => t.status === 'Pendiente').map(getTaskMonthKey))).sort().reverse();
+      const histMonths = Array.from(new Set(tasks.filter(t => t.status === 'Finalizada').map(getClosingMonthKey))).sort().reverse();
+
+      const fPend = document.getElementById('fPendMonth');
+      const prevPend = fPend.value || 'ALL';
+      fPend.innerHTML = `<option value="ALL">Todos los meses</option>` +
+        pendMonths.map(m => `<option value="${m}">${formatMonthLabel(m)} (${m})</option>`).join('');
+      fPend.value = pendMonths.includes(prevPend) ? prevPend : 'ALL';
+
+      const fHist = document.getElementById('fHistMonth');
+      const prevHist = fHist.value || 'ALL';
+      fHist.innerHTML = `<option value="ALL">Todos los meses</option>` +
+        histMonths.map(m => `<option value="${m}">${formatMonthLabel(m)} (${m})</option>`).join('');
+      fHist.value = histMonths.includes(prevHist) ? prevHist : 'ALL';
+    }
+
+    function initDefaultMonthCollapse(tabKey, orderedMonths) {
+      if (monthCollapseInitialized[tabKey]) return;
+      // Deja abierto el mes más reciente (índice 0) y pliega los anteriores
+      orderedMonths.forEach((m, idx) => {
+        collapsedMonths[tabKey][m] = idx > 0;
+      });
+      if (orderedMonths.length > 0) monthCollapseInitialized[tabKey] = true;
+    }
+
+    function toggleMonthBlock(tabKey, monthKey) {
+      collapsedMonths[tabKey][monthKey] = !collapsedMonths[tabKey][monthKey];
+      if (tabKey === 'pending') renderPendingTasks();
+      else renderHistoryTasks();
+    }
+
     function renderAll() {
+      populateMonthFilters();
       updateKPIs();
       renderPendingTasks();
       renderHistoryTasks();
@@ -2069,6 +2538,7 @@
     function renderPendingTasks() {
       const tbody = document.getElementById('pendingTableBody');
       const search = document.getElementById('fPendSearch').value.toLowerCase().trim();
+      const monthFilter = document.getElementById('fPendMonth').value;
       const ownerFilter = document.getElementById('fPendOwner').value;
       const techFilter = document.getElementById('fPendTech').value;
       const critFilter = document.getElementById('fPendCrit').value;
@@ -2080,9 +2550,11 @@
         list = list.filter(t => {
           const inFu = (t.followups || []).some(f => (f.text || '').toLowerCase().includes(search));
           return t.title.toLowerCase().includes(search) || t.description.toLowerCase().includes(search) ||
-                 t.code.toLowerCase().includes(search) || t.tech.toLowerCase().includes(search) || inFu;
+                 t.code.toLowerCase().includes(search) || t.tech.toLowerCase().includes(search) ||
+                 (t.requester || '').toLowerCase().includes(search) || inFu;
         });
       }
+      if (monthFilter !== 'ALL') list = list.filter(t => getTaskMonthKey(t) === monthFilter);
       if (ownerFilter === 'BOSS') list = list.filter(t => !!t.controlledByBoss);
       if (ownerFilter === 'TECH') list = list.filter(t => !t.controlledByBoss);
       if (techFilter !== 'ALL') list = list.filter(t => t.tech === techFilter);
@@ -2109,66 +2581,97 @@
         return;
       }
 
-      tbody.innerHTML = list.map(t => {
-        const sla = getSlaInfo(t);
-        const totalEv = countTotalEvidences(t);
-        const realFollowups = (t.followups || []).filter(f => !f.isAudit);
-        const lastFu = realFollowups.length ? realFollowups[realFollowups.length - 1] : null;
-        const editable = canModifyTask(t);
-        const canClaim = (currentRole === 'JEFE' && !t.controlledByBoss);
+      // Agrupar por mes de creación (mes más reciente primero)
+      const grouped = {};
+      list.forEach(t => {
+        const mk = getTaskMonthKey(t);
+        if (!grouped[mk]) grouped[mk] = [];
+        grouped[mk].push(t);
+      });
+      const orderedMonths = Object.keys(grouped).sort().reverse();
+      initDefaultMonthCollapse('pending', orderedMonths);
 
-        return `
-          <tr class="${t.controlledByBoss ? 'row-boss-locked' : ''}">
-            <td>
-              <div style="font-weight:800; color:var(--c-teal-dark);">${escapeHtml(t.code)}</div>
-              <small style="color:var(--c-muted); display:block;">${formatDateDisplay((t.createdAt || '').slice(0,10))}</small>
-              ${t.controlledByBoss
-                ? '<span class="owner-boss" title="Bloqueada: solo el Jefe puede editar fechas, criticidad o eliminar">👑 Control Jefe</span>'
-                : '<span class="owner-tech" title="Tarea operativa editable por técnicos">🛠️ Operativa</span>'}
-            </td>
-            <td class="task-title-cell">
-              <div class="title-text">${escapeHtml(t.title)}</div>
-              <div class="desc-preview" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</div>
-              ${lastFu ? `<div class="last-followup-box"><b>Último avance (${escapeHtml(lastFu.author || t.tech)} • ${formatDateTimeShort(lastFu.date)}):</b> ${escapeHtml(lastFu.text)}</div>` : ''}
-            </td>
-            <td>
-              <span class="tech-pill">👤 ${escapeHtml(t.tech)}</span>
-              <div style="font-size:0.71rem; color:var(--c-muted); margin-top:3px;">${escapeHtml(t.category || 'General')}</div>
-            </td>
-            <td><span class="badge crit-${t.criticality}">${t.criticality}</span></td>
-            <td>
-              <div style="font-weight:700;">📅 ${formatDateDisplay(t.dueDate)}</div>
-              <span class="sla-badge ${sla.class}">${sla.label}</span>
-            </td>
-            <td>
-              <span class="attach-indicator" onclick="openDetailModal('${t.id}')" title="Ver expediente y evidencias">
-                🔄 ${realFollowups.length} seg. | 📎 ${totalEv} evid.
-              </span>
-            </td>
-            <td>
-              <div class="action-group">
-                <button class="btn btn-sm btn-turquoise" onclick="openFollowupModal('${t.id}')">➕ Seguimiento</button>
-                <button class="btn btn-sm btn-lime" onclick="openFinalizeModal('${t.id}')">✅ Finalizar</button>
-                <button class="btn btn-sm btn-outline" onclick="openDetailModal('${t.id}')">👁️ Expediente</button>
-                ${editable ? `<button class="btn btn-sm btn-outline" onclick="openEditModal('${t.id}')">✏️ Editar</button>` : ''}
-                ${canClaim ? `<button class="btn btn-sm btn-gold" onclick="claimTaskControl('${t.id}')">👑 Tomar Control</button>` : ''}
-                ${editable ? `<button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">🗑️</button>` : ''}
+      let rowsHtml = '';
+      orderedMonths.forEach(mk => {
+        const items = grouped[mk];
+        const isCollapsed = (monthFilter === 'ALL' && !search) ? !!collapsedMonths.pending[mk] : false;
+
+        rowsHtml += `
+          <tr class="month-group-header" onclick="toggleMonthBlock('pending', '${escapeHtml(mk)}')">
+            <td colspan="7">
+              <div class="month-header-inner">
+                <span>${isCollapsed ? '▸' : '▾'} 📅 ${escapeHtml(formatMonthLabel(mk))} (${escapeHtml(mk)})</span>
+                <span class="month-pill-count">${items.length} tarea(s) ${isCollapsed ? '• Clic para expandir' : ''}</span>
               </div>
             </td>
           </tr>
         `;
-      }).join('');
+
+        if (!isCollapsed) {
+          rowsHtml += items.map(t => {
+            const sla = getSlaInfo(t);
+            const totalEv = countTotalEvidences(t);
+            const realFollowups = (t.followups || []).filter(f => !f.isAudit);
+            const lastFu = realFollowups.length ? realFollowups[realFollowups.length - 1] : null;
+            const editable = canModifyTask(t);
+            const canClaim = (currentRole === 'JEFE' && !t.controlledByBoss);
+
+            return `
+              <tr class="${t.controlledByBoss ? 'row-boss-locked' : ''}">
+                <td>
+                  <div style="font-weight:800; color:var(--c-teal-dark);">${escapeHtml(t.code)}</div>
+                  <small style="color:var(--c-muted); display:block;">${formatDateDisplay((t.createdAt || '').slice(0,10))}</small>
+                  ${t.controlledByBoss
+                    ? '<span class="owner-boss">👑 Control Jefe</span>'
+                    : '<span class="owner-tech">🛠️ Operativa</span>'}
+                </td>
+                <td class="task-title-cell">
+                  <div class="title-text">${escapeHtml(t.title)}</div>
+                  <div class="desc-preview" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</div>
+                  <div style="font-size:0.72rem; color:var(--c-muted); margin-top:3px;">🗣️ Solicita: <b>${escapeHtml(t.requester || 'Equipo TICS / ITS')}</b></div>
+                  ${lastFu ? `<div class="last-followup-box"><b>Último avance (${escapeHtml(lastFu.author || t.tech)} • ${formatDateTimeShort(lastFu.date)}):</b> ${escapeHtml(lastFu.text)}</div>` : ''}
+                </td>
+                <td>
+                  <span class="tech-pill">👤 ${escapeHtml(t.tech)}</span>
+                  <div style="font-size:0.71rem; color:var(--c-muted); margin-top:3px;">${escapeHtml(t.category || 'General')}</div>
+                </td>
+                <td><span class="badge crit-${t.criticality}">${t.criticality}</span></td>
+                <td>
+                  <div style="font-weight:700;">📅 ${formatDateDisplay(t.dueDate)}</div>
+                  <span class="sla-badge ${sla.class}">${sla.label}</span>
+                </td>
+                <td>
+                  <span class="attach-indicator" onclick="openDetailModal('${t.id}')">
+                    🔄 ${realFollowups.length} seg. | 📎 ${totalEv} evid.
+                  </span>
+                </td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-turquoise" onclick="openFollowupModal('${t.id}')">➕ Seguimiento</button>
+                    <button class="btn btn-sm btn-lime" onclick="openFinalizeModal('${t.id}')">✅ Finalizar</button>
+                    <button class="btn btn-sm btn-outline" onclick="openDetailModal('${t.id}')">👁️ Expediente</button>
+                    ${editable ? `<button class="btn btn-sm btn-outline" onclick="openEditModal('${t.id}')">✏️ Editar</button>` : ''}
+                    ${canClaim ? `<button class="btn btn-sm btn-gold" onclick="claimTaskControl('${t.id}', this)">👑 Tomar Control</button>` : ''}
+                    ${editable ? `<button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}', this)">🗑️</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      });
+
+      tbody.innerHTML = rowsHtml;
     }
 
     function renderHistoryTasks() {
       const tbody = document.getElementById('historyTableBody');
       const search = document.getElementById('fHistSearch').value.toLowerCase().trim();
+      const monthFilter = document.getElementById('fHistMonth').value;
       const ownerFilter = document.getElementById('fHistOwner').value;
       const techFilter = document.getElementById('fHistTech').value;
       const critFilter = document.getElementById('fHistCrit').value;
       const slaFilter = document.getElementById('fHistSLA').value;
-      const fromDate = document.getElementById('fHistFrom').value;
-      const toDate = document.getElementById('fHistTo').value;
 
       let list = tasks.filter(t => t.status === 'Finalizada');
 
@@ -2178,9 +2681,11 @@
           const closedBy = (t.closing?.author || '').toLowerCase();
           return t.title.toLowerCase().includes(search) || t.description.toLowerCase().includes(search) ||
                  closingText.includes(search) || closedBy.includes(search) ||
+                 (t.requester || '').toLowerCase().includes(search) ||
                  t.code.toLowerCase().includes(search) || t.tech.toLowerCase().includes(search);
         });
       }
+      if (monthFilter !== 'ALL') list = list.filter(t => getClosingMonthKey(t) === monthFilter);
       if (ownerFilter === 'BOSS') list = list.filter(t => !!t.controlledByBoss);
       if (ownerFilter === 'TECH') list = list.filter(t => !t.controlledByBoss);
       if (techFilter !== 'ALL') {
@@ -2194,8 +2699,6 @@
           return slaFilter === 'ONTIME' ? onTime : !onTime;
         });
       }
-      if (fromDate) list = list.filter(t => (t.closing?.date || '').slice(0, 10) >= fromDate);
-      if (toDate) list = list.filter(t => (t.closing?.date || '').slice(0, 10) <= toDate);
 
       list.sort((a, b) => (b.closing?.date || '').localeCompare(a.closing?.date || ''));
 
@@ -2204,58 +2707,89 @@
         return;
       }
 
-      tbody.innerHTML = list.map(t => {
-        const onTime = (t.closing?.date || '').slice(0, 10) <= t.dueDate;
-        const totalEv = countTotalEvidences(t);
-        const realFollowups = (t.followups || []).filter(f => !f.isAudit);
-        const editable = canModifyTask(t);
-        const canClaim = (currentRole === 'JEFE' && !t.controlledByBoss);
-        const closedBy = t.closing?.author || t.tech;
+      const grouped = {};
+      list.forEach(t => {
+        const mk = getClosingMonthKey(t);
+        if (!grouped[mk]) grouped[mk] = [];
+        grouped[mk].push(t);
+      });
+      const orderedMonths = Object.keys(grouped).sort().reverse();
+      initDefaultMonthCollapse('history', orderedMonths);
 
-        return `
-          <tr class="${t.controlledByBoss ? 'row-boss-locked' : ''}">
-            <td>
-              <div style="font-weight:800; color:var(--c-teal-dark);">${escapeHtml(t.code)}</div>
-              ${t.controlledByBoss
-                ? '<span class="owner-boss">👑 Control Jefe</span>'
-                : '<span class="owner-tech">🛠️ Operativa</span>'}
-            </td>
-            <td class="task-title-cell">
-              <div class="title-text">${escapeHtml(t.title)}</div>
-              <div class="last-followup-box" style="background:var(--c-lime-light); border-left-color:var(--c-lime); color:var(--c-dark);">
-                <b>✅ Solución (${escapeHtml(closedBy)}):</b> ${escapeHtml(t.closing?.text || '')}
-              </div>
-            </td>
-            <td>
-              <span class="tech-pill">👤 ${escapeHtml(t.tech)}</span>
-              <div style="font-size:0.73rem; color:var(--c-teal-dark); margin-top:4px; font-weight:600;">
-                🏁 Cerró: ${escapeHtml(closedBy)}
-              </div>
-            </td>
-            <td><span class="badge crit-${t.criticality}">${t.criticality}</span></td>
-            <td>
-              <div style="font-size:0.78rem; color:var(--c-muted);">🎯 Obj: <b>${formatDateDisplay(t.dueDate)}</b></div>
-              <div style="font-size:0.8rem; font-weight:700;">🏁 Cierre: ${formatDateTimeShort(t.closing?.date)}</div>
-              <span class="sla-badge ${onTime ? 'sla-ok' : 'sla-overdue'}">
-                ${onTime ? '🟢 En Plazo' : '🔴 Con Retraso'}
-              </span>
-            </td>
-            <td>
-              <span class="attach-indicator" onclick="openDetailModal('${t.id}')">
-                🔄 ${realFollowups.length} seg. | 📎 ${totalEv} evid.
-              </span>
-            </td>
-            <td>
-              <div class="action-group">
-                <button class="btn btn-sm btn-teal" onclick="openDetailModal('${t.id}')">🔍 Expediente</button>
-                ${canClaim ? `<button class="btn btn-sm btn-gold" onclick="claimTaskControl('${t.id}')">👑 Tomar Control</button>` : ''}
-                ${editable ? `<button class="btn btn-sm btn-outline" onclick="reopenTask('${t.id}')">↩️ Reabrir</button>` : ''}
-                ${editable ? `<button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">🗑️</button>` : ''}
+      let rowsHtml = '';
+      orderedMonths.forEach(mk => {
+        const items = grouped[mk];
+        const isCollapsed = (monthFilter === 'ALL' && !search) ? !!collapsedMonths.history[mk] : false;
+
+        rowsHtml += `
+          <tr class="month-group-header" onclick="toggleMonthBlock('history', '${escapeHtml(mk)}')">
+            <td colspan="7">
+              <div class="month-header-inner">
+                <span>${isCollapsed ? '▸' : '▾'} 🗂️ Cierres de ${escapeHtml(formatMonthLabel(mk))} (${escapeHtml(mk)})</span>
+                <span class="month-pill-count">${items.length} cerrada(s) ${isCollapsed ? '• Clic para expandir' : ''}</span>
               </div>
             </td>
           </tr>
         `;
-      }).join('');
+
+        if (!isCollapsed) {
+          rowsHtml += items.map(t => {
+            const onTime = (t.closing?.date || '').slice(0, 10) <= t.dueDate;
+            const totalEv = countTotalEvidences(t);
+            const realFollowups = (t.followups || []).filter(f => !f.isAudit);
+            const editable = canModifyTask(t);
+            const canClaim = (currentRole === 'JEFE' && !t.controlledByBoss);
+            const closedBy = t.closing?.author || t.tech;
+
+            return `
+              <tr class="${t.controlledByBoss ? 'row-boss-locked' : ''}">
+                <td>
+                  <div style="font-weight:800; color:var(--c-teal-dark);">${escapeHtml(t.code)}</div>
+                  ${t.controlledByBoss
+                    ? '<span class="owner-boss">👑 Control Jefe</span>'
+                    : '<span class="owner-tech">🛠️ Operativa</span>'}
+                </td>
+                <td class="task-title-cell">
+                  <div class="title-text">${escapeHtml(t.title)}</div>
+                  <div style="font-size:0.72rem; color:var(--c-muted);">🗣️ Solicita: <b>${escapeHtml(t.requester || 'Equipo TICS / ITS')}</b></div>
+                  <div class="last-followup-box" style="background:var(--c-lime-light); border-left-color:var(--c-lime); color:var(--c-dark);">
+                    <b>✅ Solución (${escapeHtml(closedBy)}):</b> ${escapeHtml(t.closing?.text || '')}
+                  </div>
+                </td>
+                <td>
+                  <span class="tech-pill">👤 ${escapeHtml(t.tech)}</span>
+                  <div style="font-size:0.73rem; color:var(--c-teal-dark); margin-top:4px; font-weight:600;">
+                    🏁 Cerró: ${escapeHtml(closedBy)}
+                  </div>
+                </td>
+                <td><span class="badge crit-${t.criticality}">${t.criticality}</span></td>
+                <td>
+                  <div style="font-size:0.78rem; color:var(--c-muted);">🎯 Obj: <b>${formatDateDisplay(t.dueDate)}</b></div>
+                  <div style="font-size:0.8rem; font-weight:700;">🏁 Cierre: ${formatDateTimeShort(t.closing?.date)}</div>
+                  <span class="sla-badge ${onTime ? 'sla-ok' : 'sla-overdue'}">
+                    ${onTime ? '🟢 En Plazo' : '🔴 Con Retraso'}
+                  </span>
+                </td>
+                <td>
+                  <span class="attach-indicator" onclick="openDetailModal('${t.id}')">
+                    🔄 ${realFollowups.length} seg. | 📎 ${totalEv} evid.
+                  </span>
+                </td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-teal" onclick="openDetailModal('${t.id}')">🔍 Expediente</button>
+                    ${canClaim ? `<button class="btn btn-sm btn-gold" onclick="claimTaskControl('${t.id}', this)">👑 Tomar Control</button>` : ''}
+                    ${editable ? `<button class="btn btn-sm btn-outline" onclick="reopenTask('${t.id}', this)">↩️ Reabrir</button>` : ''}
+                    ${editable ? `<button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}', this)">🗑️</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      });
+
+      tbody.innerHTML = rowsHtml;
     }
 
     /*************************************************************************
@@ -2290,7 +2824,7 @@
       document.getElementById('techListContainer').innerHTML = technicians.map((t, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#f5f8f7; border-radius:7px; border:1px solid var(--c-border);">
           <span style="font-weight:600;">👤 ${escapeHtml(t)}</span>
-          <button type="button" class="btn btn-sm btn-danger" onclick="removeTechnician(${idx})">Quitar</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="removeTechnician(${idx}, this)">Quitar</button>
         </div>
       `).join('');
     }
@@ -2298,10 +2832,15 @@
     async function addTechnician(e) {
       e.preventDefault();
       const input = document.getElementById('newTechName');
+      const btn = document.getElementById('btnAddTech');
       const name = input.value.trim();
       if (!name || technicians.includes(name)) return;
+
+      setBtnLoading(btn, true, 'Agregando...');
       const updated = [...technicians, name];
       const res = await sendCloudAction('update_techs', { technicians: updated });
+      setBtnLoading(btn, false);
+
       if (res.ok) {
         input.value = '';
         renderTechListInModal();
@@ -2309,10 +2848,13 @@
       }
     }
 
-    async function removeTechnician(idx) {
+    async function removeTechnician(idx, btn) {
       if (technicians.length <= 1) { alert('Debe existir al menos un técnico.'); return; }
+      setBtnLoading(btn, true, 'Quitando...');
       const updated = technicians.filter((_, i) => i !== idx);
       const res = await sendCloudAction('update_techs', { technicians: updated });
+      setBtnLoading(btn, false);
+
       if (res.ok) {
         renderTechListInModal();
         showToast('👤 Técnico eliminado');
@@ -2332,6 +2874,7 @@
 
     function clearPendingFilters() {
       document.getElementById('fPendSearch').value = '';
+      document.getElementById('fPendMonth').value = 'ALL';
       document.getElementById('fPendOwner').value = 'ALL';
       document.getElementById('fPendTech').value = 'ALL';
       document.getElementById('fPendCrit').value = 'ALL';
@@ -2341,12 +2884,11 @@
 
     function clearHistoryFilters() {
       document.getElementById('fHistSearch').value = '';
+      document.getElementById('fHistMonth').value = 'ALL';
       document.getElementById('fHistOwner').value = 'ALL';
       document.getElementById('fHistTech').value = 'ALL';
       document.getElementById('fHistCrit').value = 'ALL';
       document.getElementById('fHistSLA').value = 'ALL';
-      document.getElementById('fHistFrom').value = '';
-      document.getElementById('fHistTo').value = '';
       renderHistoryTasks();
     }
 
@@ -2409,11 +2951,11 @@
 
     function exportToCSV() {
       if (!tasks.length) { alert('No hay tareas para exportar.'); return; }
-      const headers = ['Codigo', 'Control', 'Estado', 'Titulo', 'Tecnico_Asignado', 'Finalizado_Por', 'Categoria', 'Criticidad', 'Creacion', 'Objetivo', 'Seguimientos', 'Cierre', 'Solucion_Final', 'Evidencias'];
+      const headers = ['Codigo', 'Control', 'Estado', 'Titulo', 'Solicitado_Por', 'Tecnico_Asignado', 'Finalizado_Por', 'Categoria', 'Criticidad', 'Creacion', 'Objetivo', 'Seguimientos', 'Cierre', 'Solucion_Final', 'Evidencias'];
       const rows = tasks.map(t => [
         t.code,
         t.controlledByBoss ? 'Control Jefe' : 'Operativa',
-        t.status, t.title, t.tech,
+        t.status, t.title, t.requester || 'Equipo TICS / ITS', t.tech,
         t.closing ? (t.closing.author || t.tech) : '',
         t.category || 'General', t.criticality,
         formatDateTimeDisplay(t.createdAt), t.dueDate,
@@ -2433,18 +2975,6 @@
       showToast('📊 Reporte CSV descargado');
     }
 
-    function exportBackupJSON() {
-      if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), technicians, tasks }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Backup_Tareas_ITS_TICS_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('💾 Backup JSON descargado');
-    }
-
     function importBackupJSON(event) {
       if (currentRole !== 'JEFE' && currentRole !== 'DEV') return;
       const file = event.target.files[0];
@@ -2453,10 +2983,16 @@
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          if (!confirm('¿Sobrescribir la base de datos en la nube con este archivo JSON?')) return;
+          const isPartialMonth = data.scope && data.scope !== 'ALL';
+          const msg = isPartialMonth
+            ? `¿Integrar el backup del mes ${data.scope} en la base de datos de la nube?`
+            : '¿Sobrescribir la base de datos en la nube con este archivo JSON?';
+          if (!confirm(msg)) return;
+
           const res = await sendCloudAction('import_backup', {
             tasks: Array.isArray(data.tasks) ? data.tasks : [],
-            technicians: Array.isArray(data.technicians) ? data.technicians : technicians
+            technicians: Array.isArray(data.technicians) ? data.technicians : technicians,
+            mergeById: !!isPartialMonth
           });
           if (res.ok) showToast('📂 Respaldo restaurado en la nube');
         } catch (err) {
