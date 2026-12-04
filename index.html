@@ -2126,6 +2126,25 @@
       if (res.ok) showToast(`🗑️ Tarea ${task.code} eliminada`);
     }
 
+    async function deleteFollowup(taskId, followupId, btn) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      if (!canModifyTask(task)) {
+        alert('⛔ Solo el Jefe puede eliminar seguimientos de una tarea bajo su control.');
+        return;
+      }
+      if (!confirm('¿Seguro que deseas eliminar este seguimiento y sus evidencias adjuntas?')) return;
+
+      setBtnLoading(btn, true, 'Borrando...');
+      const res = await sendCloudAction('delete_followup', { taskId, followupId });
+      setBtnLoading(btn, false);
+
+      if (res.ok) {
+        openDetailModal(taskId); // Recarga el expediente al instante ya sin ese seguimiento
+        showToast('🗑️ Seguimiento eliminado');
+      }
+    }
+
     /*************************************************************************
      * EXPEDIENTE Y CARGA DINÁMICA DE EVIDENCIAS POR ELEMENTO
      *************************************************************************/
@@ -2188,11 +2207,15 @@
           `;
         } else {
           segCounter++;
+          const canDeleteFu = canModifyTask(task);
           html += `
             <div class="timeline-item">
               <div class="tl-head">
                 <span>🔄 SEGUIMIENTO #${segCounter} — Por: ${escapeHtml(fu.author || task.tech)}</span>
-                <span>${formatDateTimeDisplay(fu.date)}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span>${formatDateTimeDisplay(fu.date)}</span>
+                  ${canDeleteFu ? `<button type="button" class="btn btn-sm btn-danger" style="padding:2px 7px; font-size:0.72rem;" onclick="deleteFollowup('${escapeHtml(task.id)}', '${escapeHtml(fu.id)}', this)" title="Eliminar este seguimiento">🗑️ Borrar</button>` : ''}
+                </div>
               </div>
               <div class="tl-text">${escapeHtml(fu.text)}</div>
               ${renderEvidenceGalleryHTML(fu.evidences)}
